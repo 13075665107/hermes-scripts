@@ -1,0 +1,5 @@
+{
+  "version": "1.0",
+  "shared_skills": ["financial_search", "ranklist", "market_data", "research", "selection", "watchlist"],
+  "description": "GTHT共享技能入口 — 灵犀6件套金融搜索技能"
+}
