@@ -1,1 +1,2 @@
-
+# Current note list
+# Add active note paths here

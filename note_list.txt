@@ -1,1 +1,3 @@
-
+# Note list - tracking file
+# Add note paths here, one per line
+# Lines starting with # are ignored

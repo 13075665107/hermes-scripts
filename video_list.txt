@@ -1,1 +1,3 @@
-# 视频文件列表
+# Video file list
+# One video path per line
+# Lines starting with # are ignored

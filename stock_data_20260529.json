@@ -1,6 +1,1 @@
-{
-  "date": "20260529",
-  "source": "lost_git_clean",
-  "note": "原始数据丢失, git clean恢复",
-  "recovered": "2026-07-04"
-}
+{"date":"20260529","source":"lost","note":"git clean recovery"}
