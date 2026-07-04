@@ -1,0 +1,69 @@
+# Python（注：*.pyc 暂不排除 — 部分源码丢失，.pyc是唯一可用副本）
+# *.pyc  recover完成后恢复排除
+__pycache__/
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# 环境变量 (可能含API密钥)
+.env
+*.env
+credentials.*
+secrets.*
+
+# 缓存
+cache_data/
+
+# 生成输出
+output/
+
+# 数据库
+*.db
+*.sqlite
+*.sqlite3
+
+# 报告 (由Pipeline自动生成，不作为源码)
+reports/
+
+# 日志 (保留INDEX.md便于断点追踪)
+logs/*.md
+!logs/INDEX.md
+
+# 媒体文件 (视频/音频临时文件)
+*.mp4
+*.mp3
+*.wav
+
+# 临时数据
+*.parquet
+*.json.tmp
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# Windows特殊文件
+$null
+
+# CodeBuddy内部文件 (不属项目源码)
+.codebuddy/
+
+# 浏览器自动化日志
+.playwright-mcp/
+
+# Pipeline生成产物 (运行时动态生成)
+hv5/artifacts/
+hv5/miaoxiang/

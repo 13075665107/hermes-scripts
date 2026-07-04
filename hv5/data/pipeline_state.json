@@ -1,0 +1,17 @@
+{
+  "current_stage": "report",
+  "completed_stages": [
+    "tool_check",
+    "macro",
+    "sentiment",
+    "limit_up",
+    "sector",
+    "candidate_pool",
+    "catalyst",
+    "external",
+    "score",
+    "report"
+  ],
+  "started_at": "2026-07-03T14:18:52.188825",
+  "updated_at": "2026-07-03T14:21:28.607429"
+}

@@ -1,0 +1,32 @@
+{
+  "runs": [
+    {
+      "pipeline_started_at": "2026-07-02T23:50:48.675836",
+      "saved_at": "2026-07-02T23:50:48.839341",
+      "summary": {
+        "pipeline_started": "2026-07-02T23:50:48.675836",
+        "total_duration_sec": 0,
+        "total_tokens": 0,
+        "stages_completed": 0,
+        "stages_failed": 0,
+        "stages_retried": 0,
+        "stages": {}
+      },
+      "records": {}
+    }
+  ],
+  "last_run": {
+    "pipeline_started_at": "2026-07-02T23:50:48.675836",
+    "saved_at": "2026-07-02T23:50:48.839341",
+    "summary": {
+      "pipeline_started": "2026-07-02T23:50:48.675836",
+      "total_duration_sec": 0,
+      "total_tokens": 0,
+      "stages_completed": 0,
+      "stages_failed": 0,
+      "stages_retried": 0,
+      "stages": {}
+    },
+    "records": {}
+  }
+}

@@ -1,0 +1,1094 @@
+{
+  "runs": [
+    {
+      "pipeline_started_at": "2026-07-03T12:44:20.932084",
+      "saved_at": "2026-07-03T12:46:10.509916",
+      "summary": {
+        "pipeline_started": "2026-07-03T12:44:20.932084",
+        "total_duration_sec": 109.33,
+        "total_tokens": 130,
+        "stages_completed": 1,
+        "stages_failed": 0,
+        "stages_retried": 0,
+        "stages": {
+          "report": {
+            "status": "success",
+            "duration": 109.33,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          }
+        }
+      },
+      "records": {
+        "report": {
+          "stage_name": "report",
+          "started_at": "2026-07-03T12:44:21.137900",
+          "finished_at": "2026-07-03T12:46:10.472731",
+          "duration_sec": 109.334831,
+          "token_used": 130,
+          "input_hash": "",
+          "output_hash": "043c91a3146f5f5cc8b7eb4684a1535ca73a4d4db4ef8a43bca1dd282f095868",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        }
+      }
+    },
+    {
+      "pipeline_started_at": "2026-07-03T12:52:01.371427",
+      "saved_at": "2026-07-03T12:55:10.313780",
+      "summary": {
+        "pipeline_started": "2026-07-03T12:52:01.371427",
+        "total_duration_sec": 188.39,
+        "total_tokens": 77497,
+        "stages_completed": 15,
+        "stages_failed": 0,
+        "stages_retried": 0,
+        "stages": {
+          "tool_check": {
+            "status": "success",
+            "duration": 16.44,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "knowledge_link": {
+            "status": "success",
+            "duration": 2.88,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "macro": {
+            "status": "success",
+            "duration": 3.11,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "sentiment": {
+            "status": "success",
+            "duration": 3.09,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "limit_up": {
+            "status": "success",
+            "duration": 0.08,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "sector": {
+            "status": "success",
+            "duration": 1.54,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "micro_structure": {
+            "status": "success",
+            "duration": 1.86,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "candidate_pool": {
+            "status": "success",
+            "duration": 0.86,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "external_picks": {
+            "status": "success",
+            "duration": 0.02,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "catalyst": {
+            "status": "success",
+            "duration": 7.52,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "dark_pool": {
+            "status": "success",
+            "duration": 79.29,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "cross_verify": {
+            "status": "success",
+            "duration": 7.65,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "external": {
+            "status": "success",
+            "duration": 3.76,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "score": {
+            "status": "success",
+            "duration": 5.5,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "report": {
+            "status": "success",
+            "duration": 54.8,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          }
+        }
+      },
+      "records": {
+        "tool_check": {
+          "stage_name": "tool_check",
+          "started_at": "2026-07-03T12:52:01.399286",
+          "finished_at": "2026-07-03T12:52:17.841920",
+          "duration_sec": 16.442634,
+          "token_used": 124,
+          "input_hash": "",
+          "output_hash": "acab235bfbf0043f667d85be23455ad1c47adbed02b5b3873ea7be7fadfa05ff",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "knowledge_link": {
+          "stage_name": "knowledge_link",
+          "started_at": "2026-07-03T12:52:17.905488",
+          "finished_at": "2026-07-03T12:52:20.788720",
+          "duration_sec": 2.883232,
+          "token_used": 267,
+          "input_hash": "",
+          "output_hash": "447043bbbddb346475c44f3b2309720642e345387d1e73389ca32883d307c367",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "macro": {
+          "stage_name": "macro",
+          "started_at": "2026-07-03T12:52:20.801738",
+          "finished_at": "2026-07-03T12:52:23.913903",
+          "duration_sec": 3.112165,
+          "token_used": 94,
+          "input_hash": "",
+          "output_hash": "77275073e81caaec80956e5ef4400424204368d99c133065a8618d1686890d56",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "sentiment": {
+          "stage_name": "sentiment",
+          "started_at": "2026-07-03T12:52:23.928684",
+          "finished_at": "2026-07-03T12:52:27.017830",
+          "duration_sec": 3.089146,
+          "token_used": 177,
+          "input_hash": "",
+          "output_hash": "5e7a024aa5028fb6b82990201fcae8f1b94be69c8ccbbd9cabef9ce2934bc28f",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "limit_up": {
+          "stage_name": "limit_up",
+          "started_at": "2026-07-03T12:52:27.073263",
+          "finished_at": "2026-07-03T12:52:27.155130",
+          "duration_sec": 0.081867,
+          "token_used": 116,
+          "input_hash": "",
+          "output_hash": "6291ba242801554e4297aa1fd615ef11dc1e277f59704684e176e2ab3b93cada",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "sector": {
+          "stage_name": "sector",
+          "started_at": "2026-07-03T12:52:27.205955",
+          "finished_at": "2026-07-03T12:52:28.744032",
+          "duration_sec": 1.538077,
+          "token_used": 615,
+          "input_hash": "",
+          "output_hash": "607fa92d9760f96ee4c17a726be526d87cb6656d8321813ca7a7bcbbf7689dd2",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "micro_structure": {
+          "stage_name": "micro_structure",
+          "started_at": "2026-07-03T12:52:28.789812",
+          "finished_at": "2026-07-03T12:52:30.649206",
+          "duration_sec": 1.859394,
+          "token_used": 1005,
+          "input_hash": "",
+          "output_hash": "5dd7f030ab2dfe426b80051b1f5da22783adb9642bade12f4e003830fea11b49",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "candidate_pool": {
+          "stage_name": "candidate_pool",
+          "started_at": "2026-07-03T12:52:30.680429",
+          "finished_at": "2026-07-03T12:52:31.539453",
+          "duration_sec": 0.859024,
+          "token_used": 1671,
+          "input_hash": "",
+          "output_hash": "11fe3e9cdb5a7d2523c3c385bb8d15c3f26f5b79155fd00cb29b6435966b53fa",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "external_picks": {
+          "stage_name": "external_picks",
+          "started_at": "2026-07-03T12:52:31.565455",
+          "finished_at": "2026-07-03T12:52:31.582605",
+          "duration_sec": 0.01715,
+          "token_used": 5292,
+          "input_hash": "",
+          "output_hash": "6de6330dcd844b940b8213c29a718794414d42818014a0f6bfe8e9215835ac39",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "catalyst": {
+          "stage_name": "catalyst",
+          "started_at": "2026-07-03T12:52:31.599017",
+          "finished_at": "2026-07-03T12:52:39.115387",
+          "duration_sec": 7.51637,
+          "token_used": 1167,
+          "input_hash": "",
+          "output_hash": "3356a5b83d62e54a3bc60fd1cd43b786b8d740b3766ae963c0d6c62e1cd22886",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "dark_pool": {
+          "stage_name": "dark_pool",
+          "started_at": "2026-07-03T12:52:39.159932",
+          "finished_at": "2026-07-03T12:53:58.451304",
+          "duration_sec": 79.291372,
+          "token_used": 2531,
+          "input_hash": "",
+          "output_hash": "219878885ed4d03d4255c6de68f4bdc55a7db9455417b4caab07ef2be2e8c962",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "cross_verify": {
+          "stage_name": "cross_verify",
+          "started_at": "2026-07-03T12:53:58.524814",
+          "finished_at": "2026-07-03T12:54:06.175083",
+          "duration_sec": 7.650269,
+          "token_used": 296,
+          "input_hash": "",
+          "output_hash": "7ec12373f486d2fda0a7e2386950af1dd18d0d30ae901fe8d5f4b511042a9e5f",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "external": {
+          "stage_name": "external",
+          "started_at": "2026-07-03T12:54:06.209128",
+          "finished_at": "2026-07-03T12:54:09.964276",
+          "duration_sec": 3.755148,
+          "token_used": 3075,
+          "input_hash": "",
+          "output_hash": "32d4a7482038ddfe3f2bc7c99d8939048fd03d74c8a0cfa6cd923331aca13dad",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "score": {
+          "stage_name": "score",
+          "started_at": "2026-07-03T12:54:09.980155",
+          "finished_at": "2026-07-03T12:54:15.482941",
+          "duration_sec": 5.502786,
+          "token_used": 60937,
+          "input_hash": "",
+          "output_hash": "56f4aca224c6bdfda1a1d2fffee97f8673f3f0f267a3094355627f9a42b99024",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "report": {
+          "stage_name": "report",
+          "started_at": "2026-07-03T12:54:15.501596",
+          "finished_at": "2026-07-03T12:55:10.297138",
+          "duration_sec": 54.795542,
+          "token_used": 130,
+          "input_hash": "",
+          "output_hash": "5d8ce884f5e45bda31c71aaf9eb0ff3c87c65570173b10ce5f816dbdf3daf32f",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        }
+      }
+    },
+    {
+      "pipeline_started_at": "2026-07-03T13:57:09.803359",
+      "saved_at": "2026-07-03T13:57:09.913585",
+      "summary": {
+        "pipeline_started": "2026-07-03T13:57:09.803359",
+        "total_duration_sec": 0,
+        "total_tokens": 0,
+        "stages_completed": 0,
+        "stages_failed": 0,
+        "stages_retried": 0,
+        "stages": {}
+      },
+      "records": {}
+    },
+    {
+      "pipeline_started_at": "2026-07-03T14:18:52.188825",
+      "saved_at": "2026-07-03T14:21:28.643563",
+      "summary": {
+        "pipeline_started": "2026-07-03T14:18:52.188825",
+        "total_duration_sec": 156.09,
+        "total_tokens": 78259,
+        "stages_completed": 15,
+        "stages_failed": 0,
+        "stages_retried": 0,
+        "stages": {
+          "tool_check": {
+            "status": "success",
+            "duration": 13.57,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "knowledge_link": {
+            "status": "success",
+            "duration": 1.36,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "macro": {
+            "status": "success",
+            "duration": 4.24,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "sentiment": {
+            "status": "success",
+            "duration": 1.87,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "limit_up": {
+            "status": "success",
+            "duration": 0.02,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "sector": {
+            "status": "success",
+            "duration": 1.28,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "micro_structure": {
+            "status": "success",
+            "duration": 0.37,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "candidate_pool": {
+            "status": "success",
+            "duration": 1.07,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "external_picks": {
+            "status": "success",
+            "duration": 0.02,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "catalyst": {
+            "status": "success",
+            "duration": 7.67,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "dark_pool": {
+            "status": "success",
+            "duration": 44.08,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "cross_verify": {
+            "status": "success",
+            "duration": 7.74,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "external": {
+            "status": "success",
+            "duration": 5.01,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "score": {
+            "status": "success",
+            "duration": 4.12,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          },
+          "report": {
+            "status": "success",
+            "duration": 63.67,
+            "validator_passed": true,
+            "retry_count": 0,
+            "recovered": false,
+            "error": ""
+          }
+        }
+      },
+      "records": {
+        "tool_check": {
+          "stage_name": "tool_check",
+          "started_at": "2026-07-03T14:18:52.192920",
+          "finished_at": "2026-07-03T14:19:05.764622",
+          "duration_sec": 13.571702,
+          "token_used": 124,
+          "input_hash": "",
+          "output_hash": "acab235bfbf0043f667d85be23455ad1c47adbed02b5b3873ea7be7fadfa05ff",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "knowledge_link": {
+          "stage_name": "knowledge_link",
+          "started_at": "2026-07-03T14:19:05.799793",
+          "finished_at": "2026-07-03T14:19:07.155855",
+          "duration_sec": 1.356062,
+          "token_used": 255,
+          "input_hash": "",
+          "output_hash": "e8d9c740dc6b78de6a6268e4e6a973b6f1ff8d97f027544b28ffe2a5adc14119",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "macro": {
+          "stage_name": "macro",
+          "started_at": "2026-07-03T14:19:07.171251",
+          "finished_at": "2026-07-03T14:19:11.415133",
+          "duration_sec": 4.243882,
+          "token_used": 94,
+          "input_hash": "",
+          "output_hash": "27f85bb408b3ed533956967db8218e2ce166d3d73c7c016439b136930ea14315",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "sentiment": {
+          "stage_name": "sentiment",
+          "started_at": "2026-07-03T14:19:11.426816",
+          "finished_at": "2026-07-03T14:19:13.292963",
+          "duration_sec": 1.866147,
+          "token_used": 177,
+          "input_hash": "",
+          "output_hash": "5e7a024aa5028fb6b82990201fcae8f1b94be69c8ccbbd9cabef9ce2934bc28f",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "limit_up": {
+          "stage_name": "limit_up",
+          "started_at": "2026-07-03T14:19:13.309671",
+          "finished_at": "2026-07-03T14:19:13.332224",
+          "duration_sec": 0.022553,
+          "token_used": 116,
+          "input_hash": "",
+          "output_hash": "6291ba242801554e4297aa1fd615ef11dc1e277f59704684e176e2ab3b93cada",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "sector": {
+          "stage_name": "sector",
+          "started_at": "2026-07-03T14:19:13.343674",
+          "finished_at": "2026-07-03T14:19:14.623744",
+          "duration_sec": 1.28007,
+          "token_used": 619,
+          "input_hash": "",
+          "output_hash": "e0969c77418091fcbf75c79070347c8765af98ca89b4c476241f54dfc757bf8d",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "micro_structure": {
+          "stage_name": "micro_structure",
+          "started_at": "2026-07-03T14:19:14.634742",
+          "finished_at": "2026-07-03T14:19:15.004876",
+          "duration_sec": 0.370134,
+          "token_used": 1005,
+          "input_hash": "",
+          "output_hash": "699fa006edb0ae403870ec73cc50c4ad6d1c649002b26328e1c791773e6eba10",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "candidate_pool": {
+          "stage_name": "candidate_pool",
+          "started_at": "2026-07-03T14:19:15.016561",
+          "finished_at": "2026-07-03T14:19:16.090601",
+          "duration_sec": 1.07404,
+          "token_used": 1675,
+          "input_hash": "",
+          "output_hash": "1d4a38725d6f66e35484482a218ffce607e2a150af41b7e210fca97958edad1a",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "external_picks": {
+          "stage_name": "external_picks",
+          "started_at": "2026-07-03T14:19:16.160058",
+          "finished_at": "2026-07-03T14:19:16.178957",
+          "duration_sec": 0.018899,
+          "token_used": 5327,
+          "input_hash": "",
+          "output_hash": "ff39bd58b55f819181626212b0f66503014744e91a276b6ac1c629e44838e5e9",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "catalyst": {
+          "stage_name": "catalyst",
+          "started_at": "2026-07-03T14:19:16.192048",
+          "finished_at": "2026-07-03T14:19:23.863700",
+          "duration_sec": 7.671652,
+          "token_used": 1167,
+          "input_hash": "",
+          "output_hash": "2db5a382767c4ae5b42fc92182ae1bf939c5ea4c20a8c98b8c717b6df27690e7",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "dark_pool": {
+          "stage_name": "dark_pool",
+          "started_at": "2026-07-03T14:19:23.878992",
+          "finished_at": "2026-07-03T14:20:07.954470",
+          "duration_sec": 44.075478,
+          "token_used": 2530,
+          "input_hash": "",
+          "output_hash": "2d66a1643cb6273fbd655e3224c3e8ec1e5e9514a3de47605201fd7d5e4f7659",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "cross_verify": {
+          "stage_name": "cross_verify",
+          "started_at": "2026-07-03T14:20:07.999489",
+          "finished_at": "2026-07-03T14:20:15.735009",
+          "duration_sec": 7.73552,
+          "token_used": 296,
+          "input_hash": "",
+          "output_hash": "f28f272fdedc1110cf3ba01eba1d775b63a621afe51f055ddd8c54f6aada680e",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "external": {
+          "stage_name": "external",
+          "started_at": "2026-07-03T14:20:15.760361",
+          "finished_at": "2026-07-03T14:20:20.774627",
+          "duration_sec": 5.014266,
+          "token_used": 2985,
+          "input_hash": "",
+          "output_hash": "1fa794855f2e1b072fde34d563d286de4366a8a6e0f30e131e0b36f7e39275c8",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "score": {
+          "stage_name": "score",
+          "started_at": "2026-07-03T14:20:20.787474",
+          "finished_at": "2026-07-03T14:20:24.905576",
+          "duration_sec": 4.118102,
+          "token_used": 61759,
+          "input_hash": "",
+          "output_hash": "c2d594e171bb108df42c05fd1339cdb49a4f4feb51f1a63fdda01b82958dd3a3",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        },
+        "report": {
+          "stage_name": "report",
+          "started_at": "2026-07-03T14:20:24.931799",
+          "finished_at": "2026-07-03T14:21:28.598816",
+          "duration_sec": 63.667017,
+          "token_used": 130,
+          "input_hash": "",
+          "output_hash": "3895a6844d2147a866cbef14595eacbd310524c4552b18152a191f542a463ae1",
+          "validator_passed": true,
+          "retry_count": 0,
+          "error_message": "",
+          "recovered": false,
+          "stage_status": "success"
+        }
+      }
+    }
+  ],
+  "last_run": {
+    "pipeline_started_at": "2026-07-03T14:18:52.188825",
+    "saved_at": "2026-07-03T14:21:28.643563",
+    "summary": {
+      "pipeline_started": "2026-07-03T14:18:52.188825",
+      "total_duration_sec": 156.09,
+      "total_tokens": 78259,
+      "stages_completed": 15,
+      "stages_failed": 0,
+      "stages_retried": 0,
+      "stages": {
+        "tool_check": {
+          "status": "success",
+          "duration": 13.57,
+          "validator_passed": true,
+          "retry_count": 0,
+          "recovered": false,
+          "error": ""
+        },
+        "knowledge_link": {
+          "status": "success",
+          "duration": 1.36,
+          "validator_passed": true,
+          "retry_count": 0,
+          "recovered": false,
+          "error": ""
+        },
+        "macro": {
+          "status": "success",
+          "duration": 4.24,
+          "validator_passed": true,
+          "retry_count": 0,
+          "recovered": false,
+          "error": ""
+        },
+        "sentiment": {
+          "status": "success",
+          "duration": 1.87,
+          "validator_passed": true,
+          "retry_count": 0,
+          "recovered": false,
+          "error": ""
+        },
+        "limit_up": {
+          "status": "success",
+          "duration": 0.02,
+          "validator_passed": true,
+          "retry_count": 0,
+          "recovered": false,
+          "error": ""
+        },
+        "sector": {
+          "status": "success",
+          "duration": 1.28,
+          "validator_passed": true,
+          "retry_count": 0,
+          "recovered": false,
+          "error": ""
+        },
+        "micro_structure": {
+          "status": "success",
+          "duration": 0.37,
+          "validator_passed": true,
+          "retry_count": 0,
+          "recovered": false,
+          "error": ""
+        },
+        "candidate_pool": {
+          "status": "success",
+          "duration": 1.07,
+          "validator_passed": true,
+          "retry_count": 0,
+          "recovered": false,
+          "error": ""
+        },
+        "external_picks": {
+          "status": "success",
+          "duration": 0.02,
+          "validator_passed": true,
+          "retry_count": 0,
+          "recovered": false,
+          "error": ""
+        },
+        "catalyst": {
+          "status": "success",
+          "duration": 7.67,
+          "validator_passed": true,
+          "retry_count": 0,
+          "recovered": false,
+          "error": ""
+        },
+        "dark_pool": {
+          "status": "success",
+          "duration": 44.08,
+          "validator_passed": true,
+          "retry_count": 0,
+          "recovered": false,
+          "error": ""
+        },
+        "cross_verify": {
+          "status": "success",
+          "duration": 7.74,
+          "validator_passed": true,
+          "retry_count": 0,
+          "recovered": false,
+          "error": ""
+        },
+        "external": {
+          "status": "success",
+          "duration": 5.01,
+          "validator_passed": true,
+          "retry_count": 0,
+          "recovered": false,
+          "error": ""
+        },
+        "score": {
+          "status": "success",
+          "duration": 4.12,
+          "validator_passed": true,
+          "retry_count": 0,
+          "recovered": false,
+          "error": ""
+        },
+        "report": {
+          "status": "success",
+          "duration": 63.67,
+          "validator_passed": true,
+          "retry_count": 0,
+          "recovered": false,
+          "error": ""
+        }
+      }
+    },
+    "records": {
+      "tool_check": {
+        "stage_name": "tool_check",
+        "started_at": "2026-07-03T14:18:52.192920",
+        "finished_at": "2026-07-03T14:19:05.764622",
+        "duration_sec": 13.571702,
+        "token_used": 124,
+        "input_hash": "",
+        "output_hash": "acab235bfbf0043f667d85be23455ad1c47adbed02b5b3873ea7be7fadfa05ff",
+        "validator_passed": true,
+        "retry_count": 0,
+        "error_message": "",
+        "recovered": false,
+        "stage_status": "success"
+      },
+      "knowledge_link": {
+        "stage_name": "knowledge_link",
+        "started_at": "2026-07-03T14:19:05.799793",
+        "finished_at": "2026-07-03T14:19:07.155855",
+        "duration_sec": 1.356062,
+        "token_used": 255,
+        "input_hash": "",
+        "output_hash": "e8d9c740dc6b78de6a6268e4e6a973b6f1ff8d97f027544b28ffe2a5adc14119",
+        "validator_passed": true,
+        "retry_count": 0,
+        "error_message": "",
+        "recovered": false,
+        "stage_status": "success"
+      },
+      "macro": {
+        "stage_name": "macro",
+        "started_at": "2026-07-03T14:19:07.171251",
+        "finished_at": "2026-07-03T14:19:11.415133",
+        "duration_sec": 4.243882,
+        "token_used": 94,
+        "input_hash": "",
+        "output_hash": "27f85bb408b3ed533956967db8218e2ce166d3d73c7c016439b136930ea14315",
+        "validator_passed": true,
+        "retry_count": 0,
+        "error_message": "",
+        "recovered": false,
+        "stage_status": "success"
+      },
+      "sentiment": {
+        "stage_name": "sentiment",
+        "started_at": "2026-07-03T14:19:11.426816",
+        "finished_at": "2026-07-03T14:19:13.292963",
+        "duration_sec": 1.866147,
+        "token_used": 177,
+        "input_hash": "",
+        "output_hash": "5e7a024aa5028fb6b82990201fcae8f1b94be69c8ccbbd9cabef9ce2934bc28f",
+        "validator_passed": true,
+        "retry_count": 0,
+        "error_message": "",
+        "recovered": false,
+        "stage_status": "success"
+      },
+      "limit_up": {
+        "stage_name": "limit_up",
+        "started_at": "2026-07-03T14:19:13.309671",
+        "finished_at": "2026-07-03T14:19:13.332224",
+        "duration_sec": 0.022553,
+        "token_used": 116,
+        "input_hash": "",
+        "output_hash": "6291ba242801554e4297aa1fd615ef11dc1e277f59704684e176e2ab3b93cada",
+        "validator_passed": true,
+        "retry_count": 0,
+        "error_message": "",
+        "recovered": false,
+        "stage_status": "success"
+      },
+      "sector": {
+        "stage_name": "sector",
+        "started_at": "2026-07-03T14:19:13.343674",
+        "finished_at": "2026-07-03T14:19:14.623744",
+        "duration_sec": 1.28007,
+        "token_used": 619,
+        "input_hash": "",
+        "output_hash": "e0969c77418091fcbf75c79070347c8765af98ca89b4c476241f54dfc757bf8d",
+        "validator_passed": true,
+        "retry_count": 0,
+        "error_message": "",
+        "recovered": false,
+        "stage_status": "success"
+      },
+      "micro_structure": {
+        "stage_name": "micro_structure",
+        "started_at": "2026-07-03T14:19:14.634742",
+        "finished_at": "2026-07-03T14:19:15.004876",
+        "duration_sec": 0.370134,
+        "token_used": 1005,
+        "input_hash": "",
+        "output_hash": "699fa006edb0ae403870ec73cc50c4ad6d1c649002b26328e1c791773e6eba10",
+        "validator_passed": true,
+        "retry_count": 0,
+        "error_message": "",
+        "recovered": false,
+        "stage_status": "success"
+      },
+      "candidate_pool": {
+        "stage_name": "candidate_pool",
+        "started_at": "2026-07-03T14:19:15.016561",
+        "finished_at": "2026-07-03T14:19:16.090601",
+        "duration_sec": 1.07404,
+        "token_used": 1675,
+        "input_hash": "",
+        "output_hash": "1d4a38725d6f66e35484482a218ffce607e2a150af41b7e210fca97958edad1a",
+        "validator_passed": true,
+        "retry_count": 0,
+        "error_message": "",
+        "recovered": false,
+        "stage_status": "success"
+      },
+      "external_picks": {
+        "stage_name": "external_picks",
+        "started_at": "2026-07-03T14:19:16.160058",
+        "finished_at": "2026-07-03T14:19:16.178957",
+        "duration_sec": 0.018899,
+        "token_used": 5327,
+        "input_hash": "",
+        "output_hash": "ff39bd58b55f819181626212b0f66503014744e91a276b6ac1c629e44838e5e9",
+        "validator_passed": true,
+        "retry_count": 0,
+        "error_message": "",
+        "recovered": false,
+        "stage_status": "success"
+      },
+      "catalyst": {
+        "stage_name": "catalyst",
+        "started_at": "2026-07-03T14:19:16.192048",
+        "finished_at": "2026-07-03T14:19:23.863700",
+        "duration_sec": 7.671652,
+        "token_used": 1167,
+        "input_hash": "",
+        "output_hash": "2db5a382767c4ae5b42fc92182ae1bf939c5ea4c20a8c98b8c717b6df27690e7",
+        "validator_passed": true,
+        "retry_count": 0,
+        "error_message": "",
+        "recovered": false,
+        "stage_status": "success"
+      },
+      "dark_pool": {
+        "stage_name": "dark_pool",
+        "started_at": "2026-07-03T14:19:23.878992",
+        "finished_at": "2026-07-03T14:20:07.954470",
+        "duration_sec": 44.075478,
+        "token_used": 2530,
+        "input_hash": "",
+        "output_hash": "2d66a1643cb6273fbd655e3224c3e8ec1e5e9514a3de47605201fd7d5e4f7659",
+        "validator_passed": true,
+        "retry_count": 0,
+        "error_message": "",
+        "recovered": false,
+        "stage_status": "success"
+      },
+      "cross_verify": {
+        "stage_name": "cross_verify",
+        "started_at": "2026-07-03T14:20:07.999489",
+        "finished_at": "2026-07-03T14:20:15.735009",
+        "duration_sec": 7.73552,
+        "token_used": 296,
+        "input_hash": "",
+        "output_hash": "f28f272fdedc1110cf3ba01eba1d775b63a621afe51f055ddd8c54f6aada680e",
+        "validator_passed": true,
+        "retry_count": 0,
+        "error_message": "",
+        "recovered": false,
+        "stage_status": "success"
+      },
+      "external": {
+        "stage_name": "external",
+        "started_at": "2026-07-03T14:20:15.760361",
+        "finished_at": "2026-07-03T14:20:20.774627",
+        "duration_sec": 5.014266,
+        "token_used": 2985,
+        "input_hash": "",
+        "output_hash": "1fa794855f2e1b072fde34d563d286de4366a8a6e0f30e131e0b36f7e39275c8",
+        "validator_passed": true,
+        "retry_count": 0,
+        "error_message": "",
+        "recovered": false,
+        "stage_status": "success"
+      },
+      "score": {
+        "stage_name": "score",
+        "started_at": "2026-07-03T14:20:20.787474",
+        "finished_at": "2026-07-03T14:20:24.905576",
+        "duration_sec": 4.118102,
+        "token_used": 61759,
+        "input_hash": "",
+        "output_hash": "c2d594e171bb108df42c05fd1339cdb49a4f4feb51f1a63fdda01b82958dd3a3",
+        "validator_passed": true,
+        "retry_count": 0,
+        "error_message": "",
+        "recovered": false,
+        "stage_status": "success"
+      },
+      "report": {
+        "stage_name": "report",
+        "started_at": "2026-07-03T14:20:24.931799",
+        "finished_at": "2026-07-03T14:21:28.598816",
+        "duration_sec": 63.667017,
+        "token_used": 130,
+        "input_hash": "",
+        "output_hash": "3895a6844d2147a866cbef14595eacbd310524c4552b18152a191f542a463ae1",
+        "validator_passed": true,
+        "retry_count": 0,
+        "error_message": "",
+        "recovered": false,
+        "stage_status": "success"
+      }
+    }
+  }
+}
