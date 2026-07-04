@@ -16,6 +16,7 @@ from core.pipeline_schema import ValidatorResult
 
 class ReportStage(BaseStage):
     name = "report"
+    artifact_key = "report"
     
     def __init__(self):
         self.report_dir = Path('/mnt/e/wsl-data/obsidian-vault/hermes-kb/股票知识库/11-选股报告')
