@@ -417,27 +417,92 @@ class ReportStage(BaseStage):
             lines.append(f"{i+1}. [x] {c}")
         lines.append("")
         
+        # 复盘元数据 JSON (Factor Lab 回测核心)
+        lines.append("## 十二、复盘元数据 (Factor Lab 自动解析)")
+        lines.append("")
+        self._append_backtest_json(lines, scored, today)
+        lines.append("")
+        
         return '\n'.join(lines)
+    
+    def _append_backtest_json(self, lines, scored, today):
+        """生成复盘元数据JSON — Factor Lab回测数据源"""
+        lines.append("```json")
+        json_data = {
+            "date": today,
+            "scenario": "盘后",
+            "time": datetime.now().strftime("%H:%M"),
+            "candidates": []
+        }
+        for s in scored[:30]:  # Top30
+            code = s.get('code', '')
+            name = self._name_cache.get(code, code)
+            kp = self._kline_cache.get(code, {})
+            mods = s.get('modules', {})
+            factors = s.get('factors', {})
+            buy_count = len(kp.get('buy_signals', [])) if isinstance(kp, dict) and isinstance(kp.get('buy_signals'), list) else (s.get('buy_signal_count', 0) or 0)
+            sell_count = len(kp.get('sell_signals', [])) if isinstance(kp, dict) and isinstance(kp.get('sell_signals'), list) else (s.get('sell_signal_count', 0) or 0)
+            
+            candidate = {
+                "code": code,
+                "name": name,
+                "entry_price": s.get('close', 0),
+                "gs_score": s.get('total_final', 0),
+                "l2_grade": s.get('L2_grade', '?'),
+                "l2_pass": s.get('L2_pass', 0),
+                "modules": {
+                    "tech": mods.get('tech', 0),
+                    "capital": mods.get('capital', 0),
+                    "catalyst": mods.get('catalyst', 0),
+                    "emotion": mods.get('emotion', 0),
+                    "leader": mods.get('leader', 0),
+                    "expectation": mods.get('expectation', 0),
+                },
+                "factors": factors if factors else {},
+                "recommended": s.get('L2_grade', 'S') in ('G', 'N'),
+                "buy_signal_count": buy_count,
+                "sell_signal_count": sell_count,
+                "trend": kp.get('trend', '?') if isinstance(kp, dict) else '?',
+            }
+            json_data['candidates'].append(candidate)
+        
+        lines.append(json.dumps(json_data, ensure_ascii=False, indent=2))
+        lines.append("```")
 
     def _save_backtest_records(self, score_data, today):
-        """保存回测记录到 rec_YYYYMMDD.json"""
+        """保存回测记录 — Factor Lab 完整JSON格式"""
         recs = []
         for s in score_data:
             code = s.get('code', '')
             name = self._name_cache.get(code, code)
             mods = s.get('modules', {})
             factors = s.get('factors', {})
+            kp = self._kline_cache.get(code, s.get('kline_pattern', {}))
+            
+            buy_count = len(kp.get('buy_signals', [])) if isinstance(kp, dict) and isinstance(kp.get('buy_signals'), list) else 0
+            sell_count = len(kp.get('sell_signals', [])) if isinstance(kp, dict) and isinstance(kp.get('sell_signals'), list) else 0
+            trend = kp.get('trend', '?') if isinstance(kp, dict) else '?'
             
             rec = {
                 'code': code,
                 'name': name,
-                'date': today,
                 'entry_price': s.get('close', 0),
                 'gs_score': s.get('total_final', 0),
                 'l2_grade': s.get('L2_grade', '?'),
                 'l2_pass': s.get('L2_pass', 0),
-                'modules': mods,
-                'factors': factors,
+                'modules': {
+                    'tech': mods.get('tech', 0),
+                    'capital': mods.get('capital', 0),
+                    'catalyst': mods.get('catalyst', 0),
+                    'emotion': mods.get('emotion', 0),
+                    'leader': mods.get('leader', 0),
+                    'expectation': mods.get('expectation', 0),
+                },
+                'factors': factors if factors else {},
+                'recommended': s.get('L2_grade', 'S') in ('G', 'N'),
+                'buy_signal_count': buy_count,
+                'sell_signal_count': sell_count,
+                'trend': trend,
             }
             recs.append(rec)
         
