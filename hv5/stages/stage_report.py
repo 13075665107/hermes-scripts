@@ -21,6 +21,46 @@ class ReportStage(BaseStage):
         self.report_dir = Path('/mnt/e/wsl-data/obsidian-vault/hermes-kb/股票知识库/11-选股报告')
         self.holding_path = self.report_dir / '持仓信息' / '持仓记录.md'
         self._name_cache = {}
+        self._kline_cache = {}
+    
+    def _scan_kline(self, code, lookback=30):
+        """扫描K线75形态 — 调kline_pattern.py"""
+        if code in self._kline_cache:
+            return self._kline_cache[code]
+        
+        try:
+            import subprocess
+            r = subprocess.run(
+                ['python3', '/mnt/e/wsl-data/hermes/local/bin/kline_pattern.py', code, str(lookback)],
+                capture_output=True, text=True, timeout=15
+            )
+            if r.returncode == 0:
+                out = r.stdout
+                result = {'buy_signals': [], 'sell_signals': [], 'neutral': [], 'trend': '未知'}
+                for line in out.split('\n'):
+                    line = line.strip()
+                    if '趋势:' in line:
+                        result['trend'] = line.split('趋势:')[1].strip() if '趋势:' in line else '未知'
+                    elif line.startswith('🟢 买入') or line.startswith('买入('):
+                        # 提取括号内信号
+                        import re
+                        signals = re.findall(r'[^(]+(?=[,)])', line.replace('🟢 买入(', ''))
+                        if signals:
+                            result['buy_signals'] = [s.strip() for s in signals if s.strip()]
+                    elif line.startswith('🔴 卖出') or line.startswith('卖出('):
+                        import re
+                        signals = re.findall(r'[^(]+(?=[,)])', line.replace('🔴 卖出(', ''))
+                        if signals:
+                            result['sell_signals'] = [s.strip() for s in signals if s.strip()]
+                
+                self._kline_cache[code] = result
+                return result
+        except Exception:
+            pass
+        
+        empty = {'buy_signals': [], 'sell_signals': [], 'neutral': [], 'trend': '未知'}
+        self._kline_cache[code] = empty
+        return empty
 
     def gather_data(self, context):
         today = datetime.now().strftime('%Y%m%d')
@@ -136,21 +176,41 @@ class ReportStage(BaseStage):
         
         # 过滤有效候选 — 硬性排除 + L2分层
         valid = []
+        st_stocks = []
         for s in score_data:
             code = s.get('code', '')
             # 硬过滤: 创业板/科创板/北交所
             if code.startswith(('300', '301', '688', '920')):
                 continue
-            # 硬过滤: ST/*ST/退市
+            # ST股票标注但不排除 — 连板时可多天涨停
             name = self._name_cache.get(code, '')
-            if 'ST' in name or '*ST' in name or '退市' in name:
-                continue
+            is_st = 'ST' in name or '*ST' in name
+            if is_st:
+                s['_is_st'] = True
+                if 'risk_labels' not in s or not isinstance(s['risk_labels'], list):
+                    s['risk_labels'] = []
+                s['risk_labels'].append('⚠️ST')
             valid.append(s)
         
-        # 排序: 先L2等级, 后总分
-        # G > N > S, 同级按总分
+        # 排序: L2等级 > ST降权 > 总分
+        l2_order = {'G': 0, 'N': 1, 'S': 2}
+        scored = sorted(valid, key=lambda x: (
+            l2_order.get(x.get('L2_grade', 'S'), 3),
+            1 if x.get('_is_st') else 0,  # ST排在非ST之后
+            -(x.get('total_final', 0))
+        ))
+        
+        # 过滤 + 排序
         l2_order = {'G': 0, 'N': 1, 'S': 2}
         scored = sorted(valid, key=lambda x: (l2_order.get(x.get('L2_grade', 'S'), 3), -(x.get('total_final', 0))))
+        
+        # K线形态扫描 Top20
+        print(f"  [K线扫描] 扫描Top20候选...")
+        for s in scored[:20]:
+            code = s.get('code', '')
+            if code:
+                self._scan_kline(code)
+        print(f"  [K线扫描] {len(self._kline_cache)} 只完成")
         
         # 市场情绪数据
         phase = sentiment.get('phase', '退潮')
@@ -232,13 +292,15 @@ class ReportStage(BaseStage):
             l2 = s.get('L2_grade', '?')
             l2p = s.get('L2_pass', 0)
             mods = s.get('modules', {})
-            kp = s.get('kline_pattern', {})
             risks = s.get('risk_labels', [])
             price = s.get('close', 0)
-            trend = kp.get('trend', '?') if isinstance(kp, dict) else '?'
             
-            buy_sigs = kp.get('buy_signals', []) if isinstance(kp, dict) else []
-            sell_sigs = kp.get('sell_signals', []) if isinstance(kp, dict) else []
+            # K线数据 — 优先用扫描缓存(75形态), 备用score.json
+            kp_scanned = self._kline_cache.get(code, {})
+            kp = s.get('kline_pattern', {})
+            trend = kp_scanned.get('trend') or (kp.get('trend', '?') if isinstance(kp, dict) else '?')
+            buy_sigs = kp_scanned.get('buy_signals', []) or (kp.get('buy_signals', []) if isinstance(kp, dict) else [])
+            sell_sigs = kp_scanned.get('sell_signals', []) or (kp.get('sell_signals', []) if isinstance(kp, dict) else [])
             if not isinstance(buy_sigs, list): buy_sigs = []
             if not isinstance(sell_sigs, list): sell_sigs = []
             
