@@ -91,8 +91,6 @@ def main():
         return None
     if '--ledger' in args:
         ledger = ExecutionLedger(str(ENGINE_DIR / 'data'))
-        datetime = datetime
-        import datetime
         data = ledger.load(datetime.now().strftime('%Y%m%d'))
         if data:
             last_run = data.get('last_run', { })
@@ -118,6 +116,40 @@ def main():
             start_stage = args[idx + 1]
             print(f'''仅运行Stage: {start_stage}''')
     result = pipeline.run(start_stage = start_stage)
+    
+    # 报告重命名：加小时防止同天覆盖，方便复盘
+    if result.success:
+        report_file = ENGINE_DIR / 'artifacts' / 'report.json'
+        if report_file.exists():
+            import json
+            data = json.loads(report_file.read_text(encoding='utf-8'))
+            old_path = Path(data.get('report_path', ''))
+            if old_path.exists():
+                now = datetime.now()
+                new_name = old_path.stem.replace(
+                    f'_{now.strftime("%Y%m%d")}',
+                    f'_{now.strftime("%Y%m%d")}_{now.strftime("%H%M")}'
+                )
+                new_path = old_path.with_name(new_name + old_path.suffix)
+                old_path.rename(new_path)
+                data['report_path'] = str(new_path)
+                report_file.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+                print(f'\n📄 报告已保存: {new_path}')
+                
+                # 回测记录也同步更名为带时间的
+                backtest_file = Path(data.get('backtest_path', ''))
+                if backtest_file and backtest_file.exists():
+                    bt_new = backtest_file.with_name(
+                        backtest_file.stem.replace(
+                            f'rec_{now.strftime("%Y%m%d")}',
+                            f'rec_{now.strftime("%Y%m%d")}_{now.strftime("%H%M")}'
+                        ) + backtest_file.suffix
+                    )
+                    backtest_file.rename(bt_new)
+                    print(f'📊 回测已保存: {bt_new}')
+            else:
+                print(f'\n⚠️ 报告文件未生成')
+    
     if result.success:
         sys.exit(0)
         return None
