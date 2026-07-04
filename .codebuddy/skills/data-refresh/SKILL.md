@@ -1,6 +1,7 @@
 ---
 name: data-refresh
 description: 数据刷新技能。用户提到"刷新数据""同步数据""更新行情"时使用。
+context: fork
 ---
 
 # 数据刷新技能 (Data Refresh)
@@ -63,3 +64,11 @@ python3 /mnt/e/wsl-data/hermes/local/bin/tdx_bridge.py ping
 - 禁止数据落后超过1天时运行选股
 - 禁止跳过数据新鲜度检查直接选股
 - 盘中选股需明确告知用户：SQLite没有当天K线，结果基于上一交易日数据
+
+## 常见错误 (Gotchas)
+
+- ❌ 刷新名称时没有先检查 stocks 表是否存在 → 必须先 ensure table
+- ❌ 美股隔夜在开盘前没跑 → 开盘前必须 python3 scripts/us_overnight.py
+- ❌ 数据新鲜度检查只在 Pipeline 里做 → 手动刷新数据后也要检查 MAX(trade_date)
+- ❌ 桥连通检查失败不报 → 桥不通=整个系统断，必须立即标明
+- ❌ 刷新过程并行调用桥 → 桥是单进程，同步刷新时必须串行

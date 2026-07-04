@@ -1,6 +1,7 @@
 ---
 name: pipeline-exec
 description: Pipeline执行技能。用户提到"跑Pipeline""执行选股""生成报告"时使用。
+context: fork
 ---
 
 # Pipeline执行技能 (Pipeline Exec)
@@ -65,3 +66,12 @@ python3 /mnt/e/CodeBuddywork/scripts/validate_report.py
 - Stage失败：查看日志，修复后从失败Stage继续
 - 桥不通：跳过含桥的Stage，标注数据缺失
 - 校验不通过：输出不通过项，人工判断是否强制出报告
+
+## 常见错误 (Gotchas)
+
+- ❌ 直接用 python3 hv5/pipeline.py 而不清除缓存 → 必须确保缓存已自动清除
+- ❌ 盘中(14:30前)跑 Pipeline → SQLite 当天 K线未入库，数据全是旧的
+- ❌ Pipeline 失败后不清除 artifacts 就重跑 → 失败状态残留在缓存中
+- ❌ --resume 恢复时不知道之前卡在哪个 Stage → 先用 --state 查看
+- ❌ 跑完不验证报告 → 必须 python3 scripts/validate_report.py 检查
+- ❌ gs_scorer 返回空也不报 → scoring Stage 必须有有效数据才继续

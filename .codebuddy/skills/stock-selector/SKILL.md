@@ -1,6 +1,7 @@
 ---
 name: stock-selector
 description: 选股专用技能。用户提到"选股""筛选""推荐股票"时自动使用。
+context: fork
 ---
 
 # 选股技能 (Stock Selector)
@@ -73,3 +74,12 @@ description: 选股专用技能。用户提到"选股""筛选""推荐股票"时�
 13. 综合建议
 14. 铁律自审
 15. 数据源声明
+
+## 常见错误 (Gotchas)
+
+- ❌ 用 Pipeline 缓存的旧数据分析 → 每次选股前必须清除 hv5/artifacts 动态缓存
+- ❌ 盘中用 SQLite 数据选股（SQLite 无当天 K线）→ 盘中只允许桥实时数据
+- ❌ iWenCai 用于选股而非暗盘拆解 → iWenCai 有额度限制，仅暗盘资金拆解时用
+- ❌ 报告不按模板写 → 报告格式是给 Factor Lab 回测解析用的，格式错=回测废
+- ❌ TdxClaw 桥并发超过2线程 → 桥是单进程服务，多并发会打挂
+- ❌ 选股结果没标注数据源 → 每项数据必须声明来源

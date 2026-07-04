@@ -1,6 +1,7 @@
 ---
 name: report-standard
 description: 报告标准技能。用户提到"报告格式""报告模板""出站检查"时使用。
+context: fork
 ---
 
 # 报告标准技能 (Report Standard)
@@ -68,3 +69,12 @@ description: 报告标准技能。用户提到"报告格式""报告模板""出�
 ```bash
 python3 /mnt/e/CodeBuddywork/scripts/validate_report.py <报告路径>
 ```
+
+## 常见错误 (Gotchas)
+
+- ❌ 报告文件命名不带时间 → 同一天多次选股会覆盖，必须用 _HHMM 后缀
+- ❌ 出站自检19项不完整 → 报告交给用户前必须全部通过
+- ❌ 复盘 JSON 元数据缺失 → Factor Lab 解析时字段缺失=胜率统计中断
+- ❌ 数据源声明只写了"已调用"没写实际是否成功 → 必须标注 ✅/❌
+- ❌ 持仓诊断只贴了持仓表没分析 → 必须标注每只票的风险和操作建议
+- ❌ 铁律自审14条只打勾不检查 → 每条必须真实验证
