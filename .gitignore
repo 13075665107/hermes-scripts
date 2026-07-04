@@ -58,8 +58,11 @@ Thumbs.db
 # Windows特殊文件
 $null
 
-# CodeBuddy内部文件 (不属项目源码)
-.codebuddy/
+# CodeBuddy内部文件 — 仅忽略个人数据，Skills/Agents/Rules随Git共享
+.codebuddy/memory/
+.codebuddy/settings*
+.codebuddy/teams/
+.codebuddy/tasks/
 
 # 浏览器自动化日志
 .playwright-mcp/
