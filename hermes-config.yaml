@@ -1,0 +1,134 @@
+# Hermes 选股系统配置 (2026-07-03)
+# 丢失后从CODEBUDDY.md和INDEX.md重建
+
+system:
+  name: "Hermes Stock System"
+  version: "H-v6.0"
+  
+# 关键路径
+paths:
+  work_dir: "/mnt/e/CodeBuddywork"
+  hermes_dir: "/mnt/e/wsl-data/hermes"
+  obsidian_vault: "/mnt/e/wsl-data/obsidian-vault/hermes-kb"
+  
+  # 数据路径
+  tdx_db: "/mnt/e/ai-shared-vault/stock-data/tdx_kline.db"
+  factor_db: "/mnt/e/CodeBuddywork/data/factorlab.db"
+  logs_dir: "/mnt/e/CodeBuddywork/logs"
+  reports_dir: "/mnt/e/CodeBuddywork/reports"
+  
+  # 指令文件
+  instructions_dir: "/mnt/e/wsl-data/obsidian-vault/hermes-kb/股票知识库/10-指令库"
+  
+  # Pipeline
+  pipeline_dir: "/mnt/e/CodeBuddywork/hv5"
+  artifacts_dir: "/mnt/e/CodeBuddywork/hv5/artifacts"
+  
+  # Factor Lab
+  hv6_dir: "/mnt/e/CodeBuddywork/hv6"
+
+# 数据源
+data_sources:
+  primary:
+    - name: tdx_kline
+      type: sqlite
+      path: "/mnt/e/ai-shared-vault/stock-data/tdx_kline.db"
+      sync: "daily 15:00+"
+    - name: tdx_bridge
+      type: http
+      endpoint: "http://localhost:8643"
+      script: "/mnt/e/wsl-data/hermes/local/bin/tdx_bridge.py"
+    - name: neodata
+      type: api
+      script: "/mnt/e/wsl-data/hermes/scripts/neodata_query.py"
+  
+  secondary:
+    - name: westock
+      type: library
+    - name: iwencai
+      type: api
+      quota: "limited"  # 仅暗盘拆解
+    - name: miaoxiang
+      type: api
+    - name: baostock
+      type: library
+      script: "/mnt/e/CodeBuddywork/scripts/populate_baostock.py"
+
+# Pipeline 配置
+pipeline:
+  entry: "hv5/pipeline.py"
+  stages:
+    - stage_data_refresh  # Step -1
+    - stage_tool_check     # Step 0
+    - stage_macro          # Step 1
+    - stage_sentiment      # Step 2
+    - stage_limit_up       # Step 3
+    - stage_external_picks # Step 4
+    - stage_sector         # Step 5
+    - stage_screener       # Step 6
+    - stage_scoring        # Step 7
+    - stage_catalyst       # Step 8
+    - stage_external       # Step 9
+    - stage_micro_structure # Step 10
+    - stage_dark_pool      # Step 11
+    - stage_cross_verify   # Step 12
+    - stage_knowledge      # Step 13
+    - stage_report         # Step 14
+
+# Factor Lab 配置
+factor_lab:
+  entry: "hv6/cli.py"
+  config: "hv6/config.py"
+  phases:
+    - name: phase1
+      description: "数据采集与校验"
+    - name: phase2
+      description: "因子回测与验证"
+    - name: phase3
+      description: "生产运行与报告"
+
+# 桥接服务
+bridge:
+  tdx_claw:
+    script: "/mnt/e/wsl-data/hermes/local/bin/tdx_bridge.py"
+    port: 8643
+    max_concurrency: 2
+    batch_delay: 0.1
+
+# 报告配置
+reports:
+  template_version: "v2.0"
+  output_dir: "/mnt/e/wsl-data/obsidian-vault/hermes-kb/股票知识库/11-选股报告"
+  naming: "选股报告_{date}_CodeBuddy_CLI.md"
+  validator: "/mnt/e/CodeBuddywork/scripts/validate_report.py"
+
+# 美股隔夜
+us_overnight:
+  script: "/mnt/e/CodeBuddywork/scripts/us_overnight.py"
+  indices: ["道琼斯", "纳斯达克", "标普500"]
+  sectors: 22
+
+# 指令场景
+scenarios:
+  - name: 盘后综合版
+    file: "盘后综合版_选股指令.md"
+  - name: 尾盘版
+    file: "尾盘版_选股指令.md"
+  - name: 竞价版
+    file: "竞价版_选股指令.md"
+
+# 持仓管理
+holdings:
+  file: "/mnt/e/wsl-data/obsidian-vault/hermes-kb/股票知识库/11-选股报告/持仓信息/持仓记录.md"
+  diagnose_script: "/mnt/e/wsl-data/hermes/local/bin/diagnose_holdings.py"
+
+# 辅助脚本
+scripts:
+  validate_report: "/mnt/e/CodeBuddywork/scripts/validate_report.py"
+  backtest: "/mnt/e/CodeBuddywork/scripts/backtest.py"
+  factor_winrate: "/mnt/e/CodeBuddywork/scripts/factor_winrate.py"
+  us_overnight: "/mnt/e/CodeBuddywork/scripts/us_overnight.py"
+  populate_baostock: "/mnt/e/CodeBuddywork/scripts/populate_baostock.py"
+  gs_scorer: "/mnt/e/wsl-data/hermes/scripts/gs_scorer.py"
+  trade_analyzer: "/mnt/e/wsl-data/hermes/scripts/trade_analyzer.py"
+  startup_check: "/mnt/e/wsl-data/hermes/scripts/startup-check.sh"
