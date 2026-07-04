@@ -134,11 +134,23 @@ class ReportStage(BaseStage):
         knowledge = context.get('knowledge_link', {})
         micro = context.get('micro_structure', {})
         
-        # 过滤有效候选
-        valid = [s for s in score_data if not s.get('code','').startswith(('300','301','688','920'))]
+        # 过滤有效候选 — 硬性排除 + L2分层
+        valid = []
+        for s in score_data:
+            code = s.get('code', '')
+            # 硬过滤: 创业板/科创板/北交所
+            if code.startswith(('300', '301', '688', '920')):
+                continue
+            # 硬过滤: ST/*ST/退市
+            name = self._name_cache.get(code, '')
+            if 'ST' in name or '*ST' in name or '退市' in name:
+                continue
+            valid.append(s)
         
-        # 排序
-        scored = sorted(valid, key=lambda x: -(x.get('total_final', 0)))
+        # 排序: 先L2等级, 后总分
+        # G > N > S, 同级按总分
+        l2_order = {'G': 0, 'N': 1, 'S': 2}
+        scored = sorted(valid, key=lambda x: (l2_order.get(x.get('L2_grade', 'S'), 3), -(x.get('total_final', 0))))
         
         # 市场情绪数据
         phase = sentiment.get('phase', '退潮')
@@ -208,11 +220,12 @@ class ReportStage(BaseStage):
                 lines.append(f"| {tier} | {name} | {lu} | {flow} |")
         lines.append("")
         
-        # 四、推荐标的 Top5
+        # 四、推荐标的 Top5 (仅G/N级)
+        recommend = [s for s in scored if s.get('L2_grade', 'S') in ('G', 'N')][:5]
         lines.append("## 四、推荐标的")
         lines.append("")
         
-        for i, s in enumerate(scored[:5]):
+        for i, s in enumerate(recommend):
             code = s.get('code', '?')
             name = self._name_cache.get(code, code)
             score = s.get('total_final', 0)
