@@ -13,6 +13,7 @@ H-v5 Engine — 选股执行引擎 v5.0
 import sys
 import os
 from pathlib import Path
+from datetime import datetime
 ENGINE_DIR = Path(__file__).parent
 sys.path.insert(0, str(ENGINE_DIR))
 sys.path.insert(0, str(ENGINE_DIR / 'core'))
@@ -58,6 +59,28 @@ def build_pipeline():
     return controller
 
 
+def clean_dynamic_artifacts():
+    """每次选股前清除动态数据缓存，仅保留工具状态和当日知识库"""
+    artifacts_dir = ENGINE_DIR / 'artifacts'
+    if not artifacts_dir.exists():
+        return
+    
+    keep = {'tool_check.json'}  # 基础设施状态始终保留
+    
+    # knowledge_link 每天保留一次，隔天清除
+    kl_file = artifacts_dir / 'knowledge_link.json'
+    if kl_file.exists():
+        from datetime import date
+        mod_time = datetime.fromtimestamp(kl_file.stat().st_mtime)
+        if mod_time.date() == date.today():
+            keep.add('knowledge_link.json')
+    
+    for f in artifacts_dir.glob('*.json'):
+        if f.name not in keep:
+            f.unlink()
+            print(f'  🧹 清除缓存: {f.name}')
+
+
 def main():
     args = sys.argv[1:]
     if '--state' in args:
@@ -81,6 +104,7 @@ def main():
             return None
         print('无执行记录')
         return None
+    clean_dynamic_artifacts()
     pipeline = build_pipeline()
     start_stage = None
     if '--resume' in args:
@@ -125,4 +149,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-    return None
