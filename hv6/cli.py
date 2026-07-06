@@ -105,12 +105,43 @@ def cmd_info():
     runner.show_info()
 
 
+def cmd_stats():
+    """策略统计分析 — 三维透视: 策略×收益×风险(exit_engine)"""
+    sys.path.insert(0, str(ROOT_DIR / 'scripts'))
+    from strategy_stats import cmd_full
+    cmd_full()
+
+
+def cmd_stats_ssi():
+    """策略稳定性指数 SSI"""
+    sys.path.insert(0, str(ROOT_DIR / 'scripts'))
+    from strategy_stats import cmd_ssi
+    cmd_ssi()
+
+
+def cmd_drift():
+    """策略漂移检测 — 检测策略失效信号"""
+    sys.path.insert(0, str(ROOT_DIR / 'scripts'))
+    from strategy_drift_detector import cmd_detect
+    cmd_detect()
+
+
+def cmd_drift_status():
+    """漂移检测 — 数据积累状态"""
+    sys.path.insert(0, str(ROOT_DIR / 'scripts'))
+    from strategy_drift_detector import cmd_status
+    cmd_status()
+
+
 def cmd_help():
     """显示帮助信息"""
     print(__doc__)
     print("示例:")
     print("  python3 hv6/cli.py daily       # 每日回测")
     print("  python3 hv6/cli.py resonance   # 三维共振筛选")
+    print("  python3 hv6/cli.py stats       # 策略统计分析(含SSI)")
+    print("  python3 hv6/cli.py ssi         # 仅策略稳定性指数")
+    print("  python3 hv6/cli.py drift       # 策略漂移检测")
     print("  python3 hv6/cli.py info        # 系统状态")
 
 
@@ -126,6 +157,10 @@ COMMANDS = {
     'collect': ('数据采集', cmd_collect),
     'new': ('新因子测试', cmd_new),
     'info': ('系统信息', cmd_info),
+    'stats': ('策略智能报告(含SSI)', cmd_stats),
+    'ssi': ('策略稳定性指数', cmd_stats_ssi),
+    'drift': ('策略漂移检测', cmd_drift),
+    'drift-status': ('漂移检测数据状态', cmd_drift_status),
     'help': ('帮助', cmd_help),
 }
 

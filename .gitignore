@@ -70,3 +70,19 @@ $null
 # Pipeline生成产物 (运行时动态生成)
 hv5/artifacts/
 hv5/miaoxiang/
+
+# Pipeline生成产物 (运行时动态生成)
+hv5/artifacts/
+hv5/miaoxiang/
+
+# 数据文件 (运行时生成, 非源码)
+data/rec_*.json
+data/stock_*.json
+data/_*.json
+data/*.db
+
+# 备份目录
+hv5_backup_*/
+
+# *.pyc — 源码恢复完成, 排除
+*.pyc

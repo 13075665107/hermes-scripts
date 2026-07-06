@@ -116,7 +116,7 @@ def build_sina_codes():
 def determine_orientation(indices, etfs):
     """判断隔夜方向"""
     if not indices:
-        return "unknown", 0
+        return "unknown", 0, 0, 0
     
     # 计算加权涨跌
     weights = {"道琼斯": 0.25, "纳斯达克": 0.35, "标普500": 0.4}
@@ -153,7 +153,7 @@ def main():
         if code not in results:
             continue
         data = results[code]
-        if name in US_INDICES.values():
+        if name in US_INDICES:
             indices[name] = data
         else:
             etfs[name] = data
@@ -188,7 +188,7 @@ def main():
         print()
         print("主要ETF:")
         for name, data in sorted(etfs.items(), key=lambda x: abs(x[1]["change_pct"]), reverse=True)[:8]:
-            print(f"  {name} ({SECTOR_ETFS.get(name, '')}): {data['price']:.2f} ({data['change_pct']:+.2f}%)")
+            print(f"  {name}: {data['price']:.2f} ({data['change_pct']:+.2f}%)")
 
 
 if __name__ == '__main__':

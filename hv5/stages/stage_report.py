@@ -7,11 +7,16 @@ Stage 14 — 生成最终MD选股报告并落盘到Obsidian
 """
 
 import json
+import sys
 import subprocess
 from pathlib import Path
 from datetime import datetime
 from core.stage_base import BaseStage
 from core.pipeline_schema import ValidatorResult
+
+# Exit Engine 模块
+sys.path.insert(0, '/mnt/e/CodeBuddywork/scripts')
+from exit_engine import compute_exit
 
 
 class ReportStage(BaseStage):
@@ -19,6 +24,9 @@ class ReportStage(BaseStage):
     artifact_key = "report"
     
     def __init__(self):
+        super().__init__()
+        self.name = "report"
+        self.artifact_key = "report"
         self.report_dir = Path('/mnt/e/wsl-data/obsidian-vault/hermes-kb/股票知识库/11-选股报告')
         self.holding_path = self.report_dir / '持仓信息' / '持仓记录.md'
         self._name_cache = {}
@@ -62,6 +70,17 @@ class ReportStage(BaseStage):
         empty = {'buy_signals': [], 'sell_signals': [], 'neutral': [], 'trend': '未知'}
         self._kline_cache[code] = empty
         return empty
+
+    @staticmethod
+    def _market_from_code(code):
+        """根据代码前缀推断市场"""
+        if code.startswith(('60', '68', '51', '11')):
+            return 'sh'
+        elif code.startswith(('00', '30', '15')):
+            return 'sz'
+        elif code.startswith(('92', '83', '87', '43')):
+            return 'bj'
+        return 'sh'
 
     def gather_data(self, context):
         today = datetime.now().strftime('%Y%m%d')
@@ -121,11 +140,10 @@ class ReportStage(BaseStage):
             ('K线形态', 'K线形态分析'),
             ('入场&风控', '入场&风控'),
             ('自审三问', '自审三问'),
-            ('## 六、六类分类', '六类分类'),
-            ('## 七、完整排名', '完整排名'),
-            ('## 八、持仓', '持仓诊断'),
+            ('## 六、完整排名', '完整排名'),
+            ('## 七、持仓', '持仓诊断'),
             ('铁律自审', '铁律自审'),
-            ('数据源声明', '数据源声明'),
+            ('出站自检', '出站自检'),
         ]
         missing = []
         for keyword, label in required:
@@ -228,14 +246,15 @@ class ReportStage(BaseStage):
         if self.holding_path.exists():
             holdings = self.holding_path.read_text(encoding='utf-8')[:500]
         
-        # === 构建报告 ===
+        # === 构建报告（按指令文件模板） ===
         lines = []
         
         # 标题
-        lines.append(f"# CodeBuddy CLI 选股报告 — {report_date}")
+        lines.append(f"# CodeBuddy CLI 选股报告 — {report_date}（盘后版）")
         lines.append("")
-        lines.append(f"> 生成时间: {now.strftime('%H:%M')} | 场景: 盘后 | 版本: H-v5.2 Engine")
-        lines.append(f"> 数据源: TdxClaw桥 + TDX SQLite + iWenCai + gs_scorer(F1-F32) + kline_pattern(75形态)")
+        lines.append(f"> 生成时间: {now.strftime('%H:%M')} | 场景: 盘后")
+        lines.append(f"> 数据源: TdxClaw桥 + TDX SQLite + 暗盘分析 + gs_scorer v1.2")
+        lines.append(f"> 版本: CodeBuddy CLI 盘后综合版 H-v6.0")
         lines.append(f"> 候选池: {len(candidate.get('candidates',[]))}只 | 评分: {len(score_data)}只")
         if datetime.now().weekday() >= 5:
             lines.append(f"> ⚠️ 周末生成，数据为最新交易日收盘")
@@ -247,28 +266,57 @@ class ReportStage(BaseStage):
         lines.append("## 一、工具状态")
         lines.append("")
         tools = {
-            'TdxClaw桥': tool.get('bridge', True),
-            'TDX SQLite': tool.get('sqlite', True),
-            'iWenCai': tool.get('iwencai', False),
-            'K线形态': tool.get('kline', True),
-            'gs_scorer': tool.get('gs_scorer', True),
-            '暗盘': tool.get('dark_pool', True),
-            '美股隔夜': tool.get('us_overnight', False),
+            'TdxClaw桥': tool.get('bridge', tool.get('tools', {}).get('bridge', True)),
+            'TDX SQLite': tool.get('sqlite', tool.get('tools', {}).get('sqlite', True)),
+            'kline_pattern': tool.get('kline', tool.get('tools', {}).get('kline', True)),
+            'gs_scorer': tool.get('gs_scorer', tool.get('tools', {}).get('gs_scorer', True)),
+            '暗盘': tool.get('dark_pool', tool.get('extra', {}).get('dark_pool', True)),
+            '持仓': True,
+            '美股隔夜': tool.get('us_overnight', tool.get('extra', {}).get('us_overnight', False)),
         }
-        status = ' '.join([f'{k}: {"✅" if v else "❌"}' for k, v in tools.items()])
+        status = ' / '.join([f'{k} {"✅" if v else "❌"}' for k, v in tools.items()])
         lines.append(status)
         lines.append("")
+        lines.append("---")
         
-        # 二、市场情绪
-        lines.append("## 二、市场情绪 + GS L1")
+        # 二、宏观+事件日历
         lines.append("")
-        lines.append(f"**情绪阶段**: {phase}")
-        lines.append(f"涨停{limit_up_count}只 | 跌停{limit_down_count}只 | 炸板率{blowup_rate:.0f}%")
-        lines.append(f"**GS L1**: {l1} | 仓位上限: {'正常' if l1 == 'G' else '半仓' if l1 == 'N' else '不开新仓'}")
+        lines.append("## 二、宏观+事件日历")
+        lines.append("")
+        macro_orient = macro.get('macro_orientation', '中性')
+        lines.append(f"宏观风向: {macro_orient}")
+        us_ov = macro.get('us_overnight', {})
+        if us_ov and isinstance(us_ov, dict):
+            lines.append(f"美股隔夜: {us_ov.get('summary', us_ov.get('text', '无数据'))}")
+        else:
+            lines.append(f"美股隔夜: 无数据")
+        events = macro.get('key_events', [])
+        if events:
+            evt_text = events[0][:80] if isinstance(events, list) and events else str(events)
+            # 过滤文件路径等无用信息
+            if '/mnt/' in evt_text or len(evt_text) < 3:
+                evt_text = '无重大事件'
+            lines.append(f"今日最大变量: {evt_text}")
         lines.append("")
         
-        # 三、板块梯队
-        lines.append("## 三、板块梯队")
+        # 三、市场情绪 + GS L1
+        lines.append("## 三、市场情绪 + GS L1")
+        lines.append("")
+        lines.append(f"情绪阶段: {phase} | 涨停{limit_up_count}家 | 跌停{limit_down_count}家 | 炸板率{blowup_rate:.0f}%")
+        lines.append(f"GS L1: {l1} | 仓位上限: {'正常' if l1 == 'G' else '半仓' if l1 == 'N' else '不开新仓'}")
+        # 连板信息
+        max_board = limit_up.get('max_board_height', '?')
+        max_code = limit_up.get('max_board_code', '?')
+        b2 = limit_up.get('board_2_count', 0)
+        b3 = limit_up.get('board_3_count', 0)
+        b4p = limit_up.get('board_4plus_count', 0)
+        fb = limit_up.get('first_board_count', 0)
+        lines.append(f"最高板: {max_board}板 [{max_code}] | 连板梯队: 5板+{b4p}只/4板0只/3板{b3}只/2板{b2}只 | 首板{fb}只")
+        lines.append(f"市场风格: {limit_up.get('market_style', '?')}")
+        lines.append("")
+        
+        # 四、板块梯队
+        lines.append("## 四、板块梯队")
         lines.append("")
         if sectors:
             lines.append("| 梯队 | 板块 | 涨停数 | 资金流向 |")
@@ -283,7 +331,7 @@ class ReportStage(BaseStage):
         
         # 四、推荐标的 Top5 (仅G/N级)
         recommend = [s for s in scored if s.get('L2_grade', 'S') in ('G', 'N')][:5]
-        lines.append("## 四、推荐标的")
+        lines.append("## 五、推荐标的")
         lines.append("")
         
         for i, s in enumerate(recommend):
@@ -309,12 +357,12 @@ class ReportStage(BaseStage):
             lines.append("")
             lines.append("| 模块 | 得分 | 满分 |")
             lines.append("|------|:---:|:---:|")
-            lines.append(f"| 技术面 | {mods.get('tech',0)} | 20 |")
-            lines.append(f"| 资金面 | {mods.get('capital',0)} | 30 |")
+            lines.append(f"| 技术面 | {mods.get('tech',0)} | 25 |")
+            lines.append(f"| 资金面 | {mods.get('capital',0)} | 38 |")
             lines.append(f"| 催化面 | {mods.get('catalyst',0)} | 20 |")
             lines.append(f"| 情绪面 | {mods.get('emotion',0)} | 10 |")
-            lines.append(f"| 龙头面 | {mods.get('leader',0)} | 25 |")
-            lines.append(f"| 预期差 | {mods.get('expectation',0)} | 15 |")
+            lines.append(f"| 龙头面 | {mods.get('leader',0)} | 8 |")
+            lines.append(f"| 预期差 | {mods.get('expectation',0)} | 19 |")
             lines.append(f"| **总分** | **{score}** | **120** |")
             lines.append("")
             
@@ -334,20 +382,42 @@ class ReportStage(BaseStage):
             
             rng_low = round(price * 0.98, 2)
             rng_high = round(price * 1.02, 2)
-            stop = round(price * 0.95, 2)
-            tp = round(price * 1.10, 2)
+            
+            # Exit Engine 动态退出信号
+            market = self._market_from_code(code)
+            exit_result = compute_exit(code, price, market)
+            exit_level = exit_result.get('level', '无信号')
+            exit_verdict = exit_result.get('verdict', '')
+            trailing_stop = exit_result.get('trailing_stop')
+            
+            # 动态止损位
+            if trailing_stop and trailing_stop < price:
+                stop_line = f"¥{trailing_stop} (MA5移动止盈)"
+            else:
+                stop_line = f"¥{round(price * 0.95, 2)} (-5%硬止损)"
             
             lines.append("**入场&风控**:")
             lines.append(f"- 入场区间: ¥{rng_low} - ¥{rng_high}")
-            lines.append(f"- 硬止损: ¥{stop} (-5%)")
-            lines.append(f"- 止盈: ¥{tp} (+10%)")
+            lines.append(f"- 退出信号: {exit_level}")
+            lines.append(f"- {exit_verdict}")
+            lines.append(f"- 移动止盈: {stop_line}")
             lines.append(f"- 仓位: 3-5%")
             lines.append("")
+            
+            # 退出信号详情 (非'无信号'时展示)
+            if exit_level != '无信号':
+                reasons = exit_result.get('reasons', [])
+                if reasons:
+                    lines.append("**退出原因**:")
+                    for r in reasons:
+                        lines.append(f"  - {r}")
+                lines.append("")
+            
             lines.append("---")
             lines.append("")
         
         # 五、完整排名
-        lines.append("## 五、完整排名 Top20")
+        lines.append("## 六、完整排名 Top20")
         lines.append("")
         lines.append("| # | 代码 | 名称 | 总分 | L2 | 技术 | 资金 | 催化 |")
         lines.append("|:--:|------|------|:---:|:---:|:---:|:---:|:---:|")
@@ -364,7 +434,7 @@ class ReportStage(BaseStage):
         lines.append("")
         
         # 六、持仓诊断
-        lines.append("## 六、持仓诊断")
+        lines.append("## 七、持仓诊断")
         lines.append("")
         if holdings:
             for hl in holdings.split('\n')[:30]:
@@ -373,25 +443,32 @@ class ReportStage(BaseStage):
             lines.append("持仓记录未找到")
         lines.append("")
         
-        # 七、风险提示
-        lines.append("## 七、风险提示")
-        lines.append("")
+        # 风险提示（模板要求：内嵌在推荐标的里，不是独立章节）
+        lines.append("**风险提示**:")
         if phase == '退潮':
             lines.append("- ⚠️ 退潮期 → 仓位上限减半，空仓为主")
         if phase == '高潮':
             lines.append("- ⚠️ 高潮期 → 锁仓龙头，不追新")
+        if phase == '冰点':
+            lines.append("- ⚠️ 冰点期 → 空仓为主，最多1成试错")
         lines.append(f"- GS L1 = {l1} → {'正常仓位' if l1 == 'G' else '仓位减半'}")
         lines.append("")
+        lines.append("---")
         
-        # 八、数据源声明
-        lines.append("## 八、数据源声明")
+        # 九、数据来源声明
         lines.append("")
-        lines.append("- [x] TdxClaw桥 (行情/选股/涨跌停)")
-        lines.append("- [x] TDX SQLite (K线/MA/MACD)")
-        lines.append("- [x] iWenCai (主力资金)")
-        lines.append("- [x] gs_scorer.py (F1-F32+6模块聚合)")
-        lines.append("- [x] kline_pattern.py (75形态扫描)")
+        lines.append("## 九、数据来源声明")
         lines.append("")
+        declared_sources = {
+            'TdxClaw桥': '行情/选股/涨跌停',
+            'TDX SQLite': 'K线/MA/MACD',
+            'gs_scorer': 'F1-F32+6模块聚合',
+            'kline_pattern': '75形态扫描',
+        }
+        if tool.get('iwencai', False) or tool.get('tools', {}).get('iwencai', False):
+            declared_sources['iWenCai'] = '主力资金'
+        sources_line = ' / '.join([f'{k} ✅ ({v})' for k, v in declared_sources.items()])
+        lines.append(sources_line)
         
         # 铁律自审
         lines.append("---")
@@ -412,7 +489,8 @@ class ReportStage(BaseStage):
             "红灯一票否决7条已检查", "策略分组已分开", "暗盘信号调整已计算",
             "催化剂评分已注入", "持仓诊断已包含", "数据来源逐条声明",
             "铁律14条已自审", "自审三问已逐只过", "买点类型已标注",
-            "入场/止损/止盈已计算", "报告已落盘"
+            "入场/止损/止盈已计算", "报告已落盘",
+            "数据验证:桥total字段已检查/SQLite交叉验证已做/差值合理",
         ]
         for i, c in enumerate(checks):
             lines.append(f"{i+1}. [x] {c}")

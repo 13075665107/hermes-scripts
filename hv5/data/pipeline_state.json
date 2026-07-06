@@ -1,17 +1,24 @@
 {
-  "current_stage": "report",
+  "current_stage": "catalyst",
   "completed_stages": [
-    "tool_check",
-    "macro",
-    "sentiment",
-    "limit_up",
-    "sector",
     "candidate_pool",
     "catalyst",
+    "cross_verify",
+    "dark_pool",
     "external",
+    "external_picks",
+    "factor_analyze",
+    "factor_collect",
+    "knowledge_link",
+    "limit_up",
+    "macro",
+    "micro_structure",
+    "report",
     "score",
-    "report"
+    "sector",
+    "sentiment",
+    "tool_check"
   ],
-  "started_at": "2026-07-04T16:03:42.573666",
-  "updated_at": "2026-07-04T16:06:30.785761"
+  "started_at": "2026-07-05T20:05:45.035869",
+  "updated_at": "2026-07-05T20:06:03.005163"
 }
